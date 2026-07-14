@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>品牌公关部 · 周任务看板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#f4f5f7;--surface:#ffffff;--border:#e2e5ea;--text:#1a1d23;--text-secondary:#6b7280;--text-muted:#9ca3af;--primary:#2563eb;--primary-light:#dbeafe;--success:#16a34a;--success-light:#dcfce7;--warning:#ca8a04;--warning-light:#fef9c3;--danger:#dc2626;--danger-light:#fee2e2;--purple:#7c3aed;--purple-light:#ede9fe;--cyan:#0891b2;--radius:8px;--shadow-sm:0 1px 2px rgba(0,0,0,0.04);--shadow:0 1px 3px rgba(0,0,0,0.08),0 1px 2px rgba(0,0,0,0.04);--shadow-lg:0 4px 12px rgba(0,0,0,0.08);--font-cn:'Noto Sans SC',-apple-system,BlinkMacSystemFont,sans-serif;--font-en:'Inter',-apple-system,BlinkMacSystemFont,sans-serif}
+html{font-size:14px}
+body{font-family:var(--font-cn);background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;padding:0}
+.header{background:linear-gradient(135deg,#1e3a5f 0%,#2563eb 50%,#0891b2 100%);color:#fff;padding:24px 40px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;box-shadow:var(--shadow-lg)}
+.header h1{font-size:1.5rem;font-weight:700;letter-spacing:0.02em}
+.header h1 small{display:block;font-size:0.7rem;font-weight:400;opacity:0.75;letter-spacing:0.06em;margin-top:2px}
+.header-meta{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.header-meta .stat{text-align:center;padding:6px 16px;background:rgba(255,255,255,0.12);border-radius:6px;backdrop-filter:blur(4px)}
+.header-meta .stat .num{font-size:1.25rem;font-weight:700;line-height:1.2}
+.header-meta .stat .label{font-size:0.65rem;opacity:0.75;text-transform:uppercase;letter-spacing:0.04em}
+.controls{background:var(--surface);padding:12px 40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:50;box-shadow:var(--shadow-sm)}
+.controls input{flex:1;min-width:180px;padding:8px 12px 8px 36px;border:1px solid var(--border);border-radius:var(--radius);font-size:0.875rem;font-family:var(--font-cn);outline:none;transition:border-color 0.2s;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='M21 21l-4.35-4.35'/%3E%3C/svg%3E") 10px 50% no-repeat}
+.controls input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.controls button{padding:7px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-size:0.8125rem;font-family:var(--font-cn);color:var(--text);transition:all 0.15s;white-space:nowrap}
+.controls button:hover{background:var(--bg);border-color:#c4c8ce}
+.controls button.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.controls .btn-primary{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
+.controls .btn-primary:hover{background:#1d4ed8}
+.controls .btn-danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+.controls .btn-danger:hover{background:var(--danger-light)}
+.btn-sm{padding:4px 10px !important;font-size:0.75rem !important}
+.filter-group{display:flex;gap:6px;flex-wrap:wrap}
+.filter-group .pill{padding:4px 12px;border-radius:20px;border:1px solid var(--border);font-size:0.75rem;cursor:pointer;transition:all 0.15s;background:#fff;color:var(--text-secondary);user-select:none}
+.filter-group .pill:hover{border-color:var(--primary);color:var(--primary)}
+.filter-group .pill.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.container{max-width:1400px;margin:0 auto;padding:24px 40px 60px}
+.category-section{margin-bottom:28px}
+.category-header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-radius:var(--radius) var(--radius) 0 0;font-weight:700;font-size:0.95rem;letter-spacing:0.02em}
+.category-header .badge{font-size:0.65rem;font-weight:500;padding:2px 10px;border-radius:12px;background:rgba(255,255,255,0.3)}
+.category-table{width:100%;border-collapse:collapse;background:var(--surface);box-shadow:var(--shadow);border-radius:0 0 var(--radius) var(--radius);overflow:hidden}
+.category-table th{font-weight:600;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-secondary);background:#f9fafb;padding:10px 14px;text-align:left;border-bottom:2px solid var(--border);white-space:nowrap}
+.category-table td{padding:10px 14px;font-size:0.8125rem;border-bottom:1px solid #f0f1f3;vertical-align:top}
+.category-table tr:last-child td{border-bottom:none}
+.category-table tr:hover td{background:#f8faff}
+.col-num{width:36px;text-align:center;color:var(--text-muted);font-size:0.75rem}
+.col-proj{min-width:130px;font-weight:500}
+.col-desc{min-width:140px;color:var(--text)}
+.col-person{width:100px}
+.col-status{width:130px}
+.col-next{min-width:160px;color:var(--text-secondary);font-size:0.78125rem}
+.col-deadline{width:80px;text-align:center;white-space:nowrap}
+.col-actions{width:70px;text-align:center}
+.act-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;border:none;cursor:pointer;font-size:0.75rem;transition:all 0.12s;margin:0 2px}
+.act-edit{background:var(--primary-light);color:var(--primary)}
+.act-edit:hover{background:var(--primary);color:#fff}
+.act-del{background:var(--danger-light);color:var(--danger)}
+.act-del:hover{background:var(--danger);color:#fff}
+.person-tag{display:inline-block;padding:2px 10px;border-radius:4px;font-size:0.75rem;font-weight:500;background:#f0f4ff;color:var(--primary);margin:1px;cursor:pointer}
+.status-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:4px;font-size:0.75rem;font-weight:500;white-space:nowrap;cursor:pointer;transition:opacity 0.15s}
+.status-badge:hover{opacity:0.8}
+.status-badge::before{content:'';width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.status-done{background:var(--success-light);color:#15803d}
+.status-done::before{background:var(--success)}
+.status-progress{background:var(--warning-light);color:#a16207}
+.status-progress::before{background:var(--warning)}
+.status-pending{background:#f3f4f6;color:#6b7280}
+.status-pending::before{background:var(--text-muted)}
+.status-stalled{background:var(--danger-light);color:#b91c1c}
+.status-stalled::before{background:var(--danger)}
+.deadline{display:inline-block;padding:2px 8px;border-radius:4px;font-weight:500;font-family:var(--font-en);font-size:0.75rem}
+.deadline-normal{background:#f3f4f6;color:var(--text-secondary)}
+.deadline-none{color:var(--text-muted)}
+.cat-key .category-header{background:#1e3a5f;color:#fff}
+.cat-key .category-header .badge{background:rgba(255,255,255,0.2)}
+.cat-social .category-header{background:#0891b2;color:#fff}
+.cat-social .category-header .badge{background:rgba(255,255,255,0.2)}
+.cat-pr .category-header{background:#7c3aed;color:#fff}
+.cat-pr .category-header .badge{background:rgba(255,255,255,0.2)}
+.cat-design .category-header{background:#ca8a04;color:#fff}
+.cat-design .category-header .badge{background:rgba(255,255,255,0.2)}
+.cat-video .category-header{background:#db2777;color:#fff}
+.cat-video .category-header .badge{background:rgba(255,255,255,0.2)}
+.cat-routine .category-header{background:#6b7280;color:#fff}
+.cat-routine .category-header .badge{background:rgba(255,255,255,0.2)}
+.person-bar{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px;background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:24px;align-items:center}
+.person-card{display:flex;align-items:center;gap:8px;padding:6px 14px;border-radius:var(--radius);background:var(--bg);font-size:0.8125rem;font-weight:500}
+.person-card .count{font-weight:700;color:var(--primary);font-family:var(--font-en)}
+
+/* ─── Modal ─── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);backdrop-filter:blur(2px);z-index:1000;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.2);width:100%;max-width:580px;max-height:90vh;overflow-y:auto;padding:28px 32px}
+.modal h2{font-size:1.15rem;font-weight:700;margin-bottom:20px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.modal .field{margin-bottom:14px}
+.modal .field label{display:block;font-size:0.75rem;font-weight:600;color:var(--text-secondary);margin-bottom:4px}
+.modal .field input,.modal .field select,.modal .field textarea{width:100%;padding:8px 12px;border:1px solid var(--border);border-radius:6px;font-size:0.875rem;font-family:var(--font-cn);outline:none;transition:border-color 0.15s}
+.modal .field input:focus,.modal .field select:focus,.modal .field textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-light)}
+.modal .field textarea{resize:vertical;min-height:50px}
+.modal .field-row{display:flex;gap:12px}
+.modal .field-row .field{flex:1}
+.modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;padding-top:14px;border-top:1px solid var(--border)}
+.modal-btns button{padding:9px 22px;border-radius:6px;font-size:0.875rem;font-family:var(--font-cn);cursor:pointer;font-weight:600;transition:all 0.15s}
+.modal-btns .btn-cancel{border:1px solid var(--border);background:#fff;color:var(--text)}
+.modal-btns .btn-cancel:hover{background:var(--bg)}
+.modal-btns .btn-save{background:var(--primary);color:#fff;border:none}
+.modal-btns .btn-save:hover{background:#1d4ed8}
+.modal-btns .btn-delete{background:var(--danger);color:#fff;border:none}
+.modal-btns .btn-delete:hover{background:#b91c1c}
+
+/* ─── Empty state ─── */
+.empty-state{text-align:center;padding:60px 20px;color:var(--text-muted)}
+.empty-state p{font-size:0.9rem;margin-bottom:8px}
+.empty-state .icon{font-size:2.5rem;margin-bottom:12px;opacity:0.3}
+
+@keyframes toastIn{from{opacity:0;transform:translateX(100%)}to{opacity:1;transform:translateX(0)}}
+@keyframes toastOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(100%)}}
+.toast{position:fixed;bottom:30px;right:30px;background:#1a1d23;color:#fff;padding:12px 20px;border-radius:8px;font-size:0.8125rem;box-shadow:0 4px 20px rgba(0,0,0,0.2);z-index:2000;animation:toastIn 0.3s ease;max-width:360px}
+.toast.success{background:var(--success)}
+.toast.error{background:var(--danger)}
+
+@media (max-width:900px){.header{padding:18px 20px}.header h1{font-size:1.2rem}.controls{padding:12px 16px}.container{padding:16px 12px 40px}.category-table th,.category-table td{padding:8px 10px}.modal{padding:20px;margin:10px}}
+@media (max-width:640px){.category-table{font-size:0.75rem}.col-desc,.col-next{min-width:0}.col-num{width:24px}.col-person{width:60px}.col-actions{width:50px}}
+.fade-in{animation:fadeIn 0.3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div>
+    <h1>品牌公关部 · 周任务看板<small>Task Schedule</small></h1>
+  </div>
+  <div class="header-meta">
+    <div class="stat"><div class="num" id="totalTasks">0</div><div class="label">全部任务</div></div>
+    <div class="stat"><div class="num" id="doneCount">0</div><div class="label">已完成</div></div>
+    <div class="stat"><div class="num" id="inProgressCount">0</div><div class="label">进行中</div></div>
+    <div class="stat"><div class="num" id="stalledCount">0</div><div class="label">中断/暂停</div></div>
+  </div>
+</header>
+
+<div class="controls">
+  <input type="text" id="searchInput" placeholder="搜索任务、负责人、关键词…" autocomplete="off">
+  <div class="filter-group" id="filterGroup">
+    <span class="pill active" data-filter="all">全部</span>
+    <span class="pill" data-filter="cat-key">重点项目</span>
+    <span class="pill" data-filter="cat-social">社媒</span>
+    <span class="pill" data-filter="cat-pr">PR</span>
+    <span class="pill" data-filter="cat-design">设计</span>
+    <span class="pill" data-filter="cat-video">视频</span>
+    <span class="pill" data-filter="cat-routine">常规</span>
+  </div>
+  <button class="btn-primary" onclick="openAddModal()">＋ 添加任务</button>
+  <button onclick="toggleCollapse()" id="collapseBtn">▼ 折叠</button>
+  <button onclick="exportData()" title="导出数据备份">↓ 导出</button>
+  <button onclick="document.getElementById('importInput').click()" title="从备份恢复">↑ 导入</button>
+  <input type="file" id="importInput" accept=".json" style="display:none" onchange="importData(event)">
+</div>
+
+<div class="container" id="app">
+  <div id="personBar" class="person-bar"></div>
+  <div id="sections"></div>
+</div>
+
+<!-- ─── Modal ─── -->
+<div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal" id="modalContent">
+    <h2 id="modalTitle">添加任务</h2>
+    <div class="field field-row">
+      <div class="field"><label>分类</label>
+        <select id="fCat"><option>重点项目</option><option>社媒相关工作</option><option>PR类</option><option>设计类工作</option><option>视频制作</option><option>常规工作</option></select>
+      </div>
+      <div class="field"><label>编号</label><input type="number" id="fNum" min="0"></div>
+    </div>
+    <div class="field"><label>项目名称</label><input id="fProject" placeholder="例：二期展厅"></div>
+    <div class="field"><label>工作描述</label><textarea id="fDesc" placeholder="描述工作内容…"></textarea></div>
+    <div class="field field-row">
+      <div class="field"><label>负责人</label><input id="fPerson" placeholder="多个用中文顿号隔开"></div>
+      <div class="field"><label>截止日期</label><input id="fDeadline" placeholder="例：7/22 或 7月中下旬"></div>
+    </div>
+    <div class="field"><label>完成状态</label>
+      <select id="fStatus">
+        <option value="progress">进行中</option>
+        <option value="done">已完成</option>
+        <option value="pending">待开始</option>
+        <option value="stalled">中断/暂停</option>
+      </select>
+    </div>
+    <div class="field"><label>状态详情</label><input id="fStatusText" placeholder="例：已完成储能（欧洲+拉美）一轮整理"></div>
+    <div class="field"><label>下一步计划</label><textarea id="fNext" placeholder="后续安排…"></textarea></div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeModal()">取消</button>
+      <button class="btn-delete" id="modalDeleteBtn" style="display:none" onclick="deleteTask()">删除此任务</button>
+      <button class="btn-save" onclick="saveTask()">保存</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── State ───
+var DATA = [];
+var editingId = null;
+var CAT_NAMES = ['重点项目','社媒相关工作','PR类','设计类工作','视频制作','常规工作'];
+var CAT_CLASSES = { '重点项目':'cat-key','社媒相关工作':'cat-social','PR类':'cat-pr','设计类工作':'cat-work','视频制作':'cat-video','常规工作':'cat-routine' };
+var STATUS_MAP = { done:{label:'已完成',cls:'status-done'}, progress:{label:'进行中',cls:'status-progress'}, pending:{label:'待开始',cls:'status-pending'}, stalled:{label:'中断/暂停',cls:'status-stalled'} };
+var STATUS_CYCLE = ['progress','done','stalled','pending'];
+
+// ─── Storage ───
+function loadData(){
+  try{
+    var raw = localStorage.getItem('brandPrTasks');
+    if(raw){DATA = JSON.parse(raw); return true;}
+  }catch(e){}
+  return false;
+}
+function saveData(){
+  localStorage.setItem('brandPrTasks', JSON.stringify(DATA));
+}
+function initDefaultData(){
+  DATA = [
+    {id:1,cat:'重点项目',catClass:'cat-key',num:1,project:'二期展厅',desc:'二期场地确认、消防交付问题',person:'孔佳',status:'持续跟进（中断）',next:'暂定',deadline:'-',statusClass:'stalled'},
+    {id:2,cat:'重点项目',catClass:'cat-key',num:2,project:'产品PPT+公司介绍PPT',desc:'产品PPT',person:'孔佳',status:'应用场景页面修改',next:'保持更新',deadline:'6/8',statusClass:'progress'},
+    {id:3,cat:'重点项目',catClass:'cat-key',num:3,project:'二期宣传视频',desc:'二期宣传视频',person:'孔佳、温妮',status:'再剪辑',next:'待打款开展（中断）',deadline:'6/8',statusClass:'stalled'},
+    {id:4,cat:'重点项目',catClass:'cat-key',num:4,project:'新网站架设',desc:'梳理新网站板块',person:'孔佳、戴梓扬',status:'网站banner、26650 V2.0网页资料整理',next:'26650 V2.0网页落地',deadline:'6/22',statusClass:'progress'},
+    {id:5,cat:'重点项目',catClass:'cat-key',num:5,project:'案例库搭建',desc:'中比客户案例库搭建',person:'孔佳、戴梓扬',status:'DAT\\金派克客户案例',next:'广东天驰客户案例（海外案例待加入）',deadline:'6/18',statusClass:'progress'},
+    {id:6,cat:'重点项目',catClass:'cat-key',num:6,project:'设计供应商工作',desc:'寻找优质供应商',person:'温妮、戴梓扬',status:'已发布站酷需求',next:'跟进进度付款',deadline:'-',statusClass:'pending'},
+    {id:7,cat:'重点项目',catClass:'cat-key',num:7,project:'企业VI完善',desc:'VI系统规范梳理',person:'李文军',status:'未完成，本周规整',next:'品牌VI规范梳理',deadline:'元旦前',statusClass:'pending'},
+    {id:8,cat:'重点项目',catClass:'cat-key',num:8,project:'产品手册',desc:'产品手册刷新',person:'孔佳、李文军',status:'已定稿、并与采购沟通印刷事项',next:'印刷发货',deadline:'暂停',statusClass:'stalled'},
+    {id:9,cat:'重点项目',catClass:'cat-key',num:9,project:'南京一期展厅刷新',desc:'南京一期展厅刷新',person:'孔佳、李文军',status:'已确认价格和款式',next:'待财务审批',deadline:'5/3',statusClass:'done'},
+    {id:10,cat:'重点项目',catClass:'cat-key',num:10,project:'双周报',desc:'国内外政策收集，友商及客户动态收集',person:'戴梓扬',status:'持续进行中',next:'2026.07上半月双周报',deadline:'7/10',statusClass:'progress'},
+    {id:11,cat:'重点项目',catClass:'cat-key',num:11,project:'官方网盘整理',desc:'公司资料整理上传',person:'戴梓扬',status:'持续进行中',next:'及时接收更新',deadline:'-',statusClass:'progress'},
+    {id:12,cat:'重点项目',catClass:'cat-key',num:12,project:'官网、富途牛牛内容更新',desc:'官网、富途牛牛内容更新',person:'戴梓扬',status:'持续进行中',next:'随公众号与领英发布',deadline:'-',statusClass:'progress'},
+    {id:14,cat:'重点项目',catClass:'cat-key',num:14,project:'英文ppt+官网',desc:'随机内容的刷新和修改+同步官网修改和上传稿件',person:'集体',status:'正常推进中',next:'同步26新品内容到官网',deadline:'-',statusClass:'progress'},
+    {id:15,cat:'重点项目',catClass:'cat-key',num:15,project:'产品彩页',desc:'产品彩页+规格书',person:'孔佳、蒲斯咏',status:'32彩页修改、26650彩页已完成',next:'26650彩页定稿审核',deadline:'-',statusClass:'progress'},
+    {id:16,cat:'重点项目',catClass:'cat-key',num:16,project:'性能测试',desc:'26新品性能测试视频制作',person:'温妮、戴梓扬',status:'大连反馈测试标准文字版',next:'与南京对齐测试条件，待反馈',deadline:'7月中下旬',statusClass:'pending'},
+    {id:17,cat:'重点项目',catClass:'cat-key',num:17,project:'新品传播',desc:'广告图策划提交定稿、SOP整理、拓展内容定稿',person:'蒲斯咏',status:'已完成',next:'推进图片内容的制作',deadline:'-',statusClass:'done'},
+    {id:18,cat:'重点项目',catClass:'cat-key',num:18,project:'26研发访谈视频',desc:'策划访谈脚本和内容',person:'温妮',status:'',next:'根据起点采访稿延伸',deadline:'7/22',statusClass:'pending'},
+    {id:19,cat:'重点项目',catClass:'cat-key',num:19,project:'高管、销售商务照',desc:'高管、销售商务照',person:'孔佳',status:'联系供应商、目前已联系4家供应商',next:'安排商务照',deadline:'-',statusClass:'progress'},
+    {id:20,cat:'社媒相关工作',catClass:'cat-social',num:1,project:'国内社媒',desc:'公众号',person:'孔佳、戴梓扬',status:'小巨人新闻稿、戴总采访新闻稿修改',next:'小巨人新闻稿发布、长图、戴总新闻稿发布',deadline:'6月',statusClass:'progress'},
+    {id:21,cat:'社媒相关工作',catClass:'cat-social',num:3,project:'LinkedIn',desc:'发布1条',person:'蒲斯咏',status:'已完成',next:'本周预计发布1-2条内容',deadline:'/',statusClass:'done'},
+    {id:22,cat:'社媒相关工作',catClass:'cat-social',num:3,project:'广告',desc:'广告',person:'',status:'/',next:'推进新品的推广',deadline:'/',statusClass:'pending'},
+    {id:23,cat:'社媒相关工作',catClass:'cat-social',num:4,project:'StockTwits',desc:'分发内容',person:'戴梓扬',status:'持续分发内容中',next:'持续分发内容',deadline:'-',statusClass:'progress'},
+    {id:24,cat:'社媒相关工作',catClass:'cat-social',num:5,project:'X (Twitter)',desc:'搬运内容',person:'戴梓扬',status:'持续进行中',next:'随领英发布',deadline:'-',statusClass:'progress'},
+    {id:25,cat:'社媒相关工作',catClass:'cat-social',num:6,project:'应用场景细分内容',desc:'细分不同国别+应用场景内容',person:'蒲斯咏',status:'已完成储能（欧洲+拉美）一轮整理',next:'和研发、商务、销售各方核对以及完善到营销日历',deadline:'待定',statusClass:'progress'},
+    {id:26,cat:'社媒相关工作',catClass:'cat-social',num:7,project:'YouTube',desc:'电芯生产工序视频',person:'温妮',status:'已发布',next:'',deadline:'-',statusClass:'done'},
+    {id:27,cat:'社媒相关工作',catClass:'cat-social',num:8,project:'内阻验证视频',desc:'32140内阻验证shot',person:'温妮、戴梓扬',status:'中文版已完成，英文版后期中',next:'中文版待领导审核',deadline:'7/9',statusClass:'progress'},
+    {id:28,cat:'社媒相关工作',catClass:'cat-social',num:10,project:'南京工厂产能验证',desc:'南京工厂产能验证',person:'温妮',status:'待开始（7.20）',next:'',deadline:'-',statusClass:'pending'},
+    {id:29,cat:'PR类',catClass:'cat-pr',num:1,project:'国内媒体合作',desc:'',person:'孔佳',status:'高工锂电会议报名、起点采访安排',next:'起点鲁班奖申请资料',deadline:'-',statusClass:'progress'},
+    {id:30,cat:'PR类',catClass:'cat-pr',num:2,project:'专访稿件',desc:'撰写+修改',person:'蒲斯咏',status:'OA审核中',next:'准备发布',deadline:'-',statusClass:'progress'},
+    {id:31,cat:'设计类工作',catClass:'cat-design',num:1,project:'企业VI完善',desc:'VI系统规范梳理',person:'李文军',status:'logo标志优化',next:'方案优化中',deadline:'-',statusClass:'progress'},
+    {id:32,cat:'设计类工作',catClass:'cat-design',num:2,project:'公众号海报',desc:'节日海报设计',person:'李文军',status:'本周设计任务',next:'完成',deadline:'-',statusClass:'pending'},
+    {id:33,cat:'设计类工作',catClass:'cat-design',num:2,project:'官网协助',desc:'产品图等内容协助',person:'李文军',status:'网站配图P图，26新品产品图、banner图',next:'',deadline:'-',statusClass:'progress'},
+    {id:34,cat:'设计类工作',catClass:'cat-design',num:3,project:'26物料（广告图、长图）',desc:'已提完两轮需求',person:'李文军、蒲斯咏',status:'完成提交3P初稿',next:'剩余图片2-3P设计和调整',deadline:'-',statusClass:'progress'},
+    {id:35,cat:'设计类工作',catClass:'cat-design',num:4,project:'大连小巨人推文喜报',desc:'推文海报设计',person:'李文军、孔佳',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:36,cat:'设计类工作',catClass:'cat-design',num:5,project:'线上发文配图修图',desc:'配合图片需求',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:37,cat:'设计类工作',catClass:'cat-design',num:6,project:'26新品电芯彩页',desc:'彩页排版设计',person:'李文军、孔佳',status:'完成提交',next:'/',deadline:'-',statusClass:'done'},
+    {id:38,cat:'设计类工作',catClass:'cat-design',num:7,project:'电芯产品折页更新',desc:'内容更新',person:'李文军、蒲斯咏、孔佳',status:'7.9最终完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:39,cat:'设计类工作',catClass:'cat-design',num:8,project:'Q&A问答图',desc:'海报画面',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:40,cat:'设计类工作',catClass:'cat-design',num:9,project:'日常-名片',desc:'销售名片，销售两人',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:41,cat:'设计类工作',catClass:'cat-design',num:10,project:'产品拍摄修图',desc:'钠电启停产品拍摄修图',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:42,cat:'设计类工作',catClass:'cat-design',num:11,project:'采购协助',desc:'大疆项目P图',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:43,cat:'设计类工作',catClass:'cat-design',num:8,project:'企业PPT视觉美化',desc:'PPT排版优化',person:'李文军',status:'优化中，本周出一版',next:'基本确定，持续优化',deadline:'-',statusClass:'progress'},
+    {id:44,cat:'设计类工作',catClass:'cat-design',num:9,project:'Spiro供应商大会',desc:'PPT排版优化',person:'李文军',status:'完成',next:'',deadline:'-',statusClass:'done'},
+    {id:45,cat:'设计类工作',catClass:'cat-design',num:10,project:'香港、澳门项目PPT',desc:'PPT排版优化',person:'李文军',status:'香港项目已提交，澳门项目排版中',next:'完成',deadline:'-',statusClass:'progress'},
+    {id:46,cat:'设计类工作',catClass:'cat-design',num:11,project:'智能工厂推文画面',desc:'获奖喜报配图',person:'李文军',status:'完成',next:'/',deadline:'-',statusClass:'done'},
+    {id:47,cat:'设计类工作',catClass:'cat-design',num:12,project:'春节海报/红包画面',desc:'节日海报设计',person:'李文军',status:'/',next:'调整',deadline:'-',statusClass:'pending'},
+    {id:48,cat:'设计类工作',catClass:'cat-design',num:13,project:'电芯产品贴图设计',desc:'产品贴图设计',person:'李文军',status:'本周任务',next:'跟进中',deadline:'-',statusClass:'pending'},
+    {id:49,cat:'视频制作',catClass:'cat-video',num:1,project:'销售视频资料',desc:'整理已发布成片',person:'温妮',status:'已完成',next:'',deadline:'-',statusClass:'done'},
+    {id:50,cat:'视频制作',catClass:'cat-video',num:2,project:'拍摄间搭建',desc:'道具采买、搭建',person:'温妮、戴梓扬',status:'待采买',next:'',deadline:'-',statusClass:'pending'},
+    {id:51,cat:'视频制作',catClass:'cat-video',num:3,project:'32140宣传思路',desc:'SOP和产品技术资料',person:'温妮',status:'已完成',next:'',deadline:'-',statusClass:'done'},
+    {id:52,cat:'视频制作',catClass:'cat-video',num:4,project:'异地视频制作协同SOP',desc:'整理异地视频协同手册',person:'温妮、戴梓扬',status:'策划、选题部分已完成',next:'待完成前期筹备、实地拍摄、后期剪辑部分',deadline:'7/17',statusClass:'progress'},
+    {id:53,cat:'视频制作',catClass:'cat-video',num:5,project:'阿里国际站视觉更新',desc:'网站后期修整',person:'温妮',status:'清晰度问题已反馈，原图文件已发送',next:'待反馈试改正版本，并反馈其他修改意见',deadline:'7/15',statusClass:'progress'},
+    {id:54,cat:'视频制作',catClass:'cat-video',num:6,project:'线上设计协同平台',desc:'',person:'孔佳、戴梓扬',status:'',next:'',deadline:'7/18',statusClass:'pending'},
+    {id:55,cat:'视频制作',catClass:'cat-video',num:7,project:'部门提单需求',desc:'部门提单需求工单',person:'集体',status:'',next:'',deadline:'7/15',statusClass:'pending'},
+    {id:56,cat:'常规工作',catClass:'cat-routine',num:1,project:'部门考勤工作',desc:'部门考勤、流程工作',person:'孔佳',status:'品牌公关部与市场部请假、外出、调休，电脑等物品领用流程提交，单据处理',next:'品牌公关部与市场部日常文员工作',deadline:'-',statusClass:'progress'},
+    {id:57,cat:'常规工作',catClass:'cat-routine',num:1,project:'体检事项',desc:'',person:'',status:'',next:'',deadline:'-',statusClass:'pending'}
+  ];
+  saveData();
+}
+
+// ─── Helpers ───
+function nextId(){
+  var m = 0;
+  for(var i=0;i<DATA.length;i++) if(DATA[i].id > m) m = DATA[i].id;
+  return m + 1;
+}
+function statusDisplay(s){
+  var m = STATUS_MAP[s] || STATUS_MAP.pending;
+  return '<span class="status-badge '+m.cls+'" onclick="event.stopPropagation();cycleStatus(this,\''+s+'\')" title="点击切换状态">'+m.label+'</span>';
+}
+function deadlineHtml(v){
+  if(!v || v==='-' || v==='/') return '<span class="deadline deadline-none">—</span>';
+  return '<span class="deadline deadline-normal">'+v+'</span>';
+}
+function personHtml(n,id){
+  if(!n) return '';
+  return n.split('、').map(function(x){var t=x.trim();return t?'<span class="person-tag" onclick="filterByPerson(\''+t+'\')">'+t+'</span>':''}).join('');
+}
+function filterByPerson(name){
+  document.getElementById('searchInput').value = name;
+  document.querySelectorAll('#filterGroup .pill').forEach(function(p){p.classList.remove('active')});
+  document.querySelector('#filterGroup .pill[data-filter="all"]').classList.add('active');
+  render();
+}
+
+// ─── Status cycling ───
+function cycleStatus(el, current){
+  var idx = STATUS_CYCLE.indexOf(current);
+  if(idx < 0) idx = 0;
+  var next = STATUS_CYCLE[(idx + 1) % STATUS_CYCLE.length];
+  // Find the task id from the table row
+  var row = el.closest('tr');
+  var taskId = parseInt(row.getAttribute('data-id'));
+  if(taskId){
+    for(var i=0;i<DATA.length;i++){
+      if(DATA[i].id === taskId){
+        DATA[i].statusClass = next;
+        saveData();
+        render();
+        return;
+      }
+    }
+  }
+}
+
+// ─── Toast ───
+function toast(msg, type){
+  var t = document.createElement('div');
+  t.className = 'toast' + (type?' '+type:'');
+  t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(function(){ t.style.animation='toastOut 0.3s ease'; setTimeout(function(){t.remove()},300) }, 2000);
+}
+
+// ─── Render ───
+function render(){
+  var search = (document.getElementById('searchInput').value||'').trim().toLowerCase();
+  var activePill = document.querySelector('#filterGroup .pill.active');
+  var activeFilter = activePill ? activePill.dataset.filter : 'all';
+
+  var total=0, done=0, inProgress=0, stalled=0, html='';
+
+  for(var ci=0;ci<CAT_NAMES.length;ci++){
+    var cat = CAT_NAMES[ci];
+    var items = DATA.filter(function(d){ return d.cat === cat; });
+    var filtered = items.filter(function(d){
+      if(activeFilter !== 'all' && d.catClass !== activeFilter) return false;
+      if(search){
+        var haystack = [d.project, d.desc||'', d.person||'', d.status||'', d.next||'', d.deadline||''].join(' ').toLowerCase();
+        if(haystack.indexOf(search) < 0) return false;
+      }
+      return true;
+    });
+    if(filtered.length === 0) continue;
+
+    var catDone = filtered.filter(function(d){ return d.statusClass === 'done'; }).length;
+    total += filtered.length;
+    done += catDone;
+    inProgress += filtered.filter(function(d){ return d.statusClass === 'progress'; }).length;
+    stalled += filtered.filter(function(d){ return d.statusClass === 'stalled'; }).length;
+
+    var rows = '';
+    for(var ri=0;ri<filtered.length;ri++){
+      var d = filtered[ri];
+      rows += '<tr data-id="'+d.id+'">'
+        + '<td class="col-num">'+(d.num||'')+'</td>'
+        + '<td class="col-proj"><strong>'+d.project+'</strong></td>'
+        + '<td class="col-desc">'+(d.desc||'')+'</td>'
+        + '<td class="col-person">'+personHtml(d.person,d.id)+'</td>'
+        + '<td class="col-status">'+statusDisplay(d.statusClass)+'<br><span style="font-size:0.71875rem;color:var(--text-secondary);display:inline-block;margin-top:2px">'+(d.status||'')+'</span></td>'
+        + '<td class="col-next">'+(d.next||'')+'</td>'
+        + '<td class="col-deadline">'+deadlineHtml(d.deadline)+'</td>'
+        + '<td class="col-actions">'
+        + '<button class="act-btn act-edit" onclick="event.stopPropagation();openEditModal('+d.id+')" title="编辑">✎</button>'
+        + '<button class="act-btn act-del" onclick="event.stopPropagation();confirmDelete('+d.id+')" title="删除">✕</button>'
+        + '</td></tr>';
+    }
+
+    html += '<div class="category-section '+items[0].catClass+' fade-in" style="animation-delay:'+(ci*0.05)+'s">'
+      + '<div class="category-header"><span>'+cat+'</span><span class="badge">'+filtered.length+'项'+(catDone>0?' · '+catDone+'已完成':'')+'</span></div>'
+      + '<table class="category-table"><thead><tr>'
+      + '<th class="col-num">#</th><th class="col-proj">项目</th><th class="col-desc">描述</th><th class="col-person">负责人</th>'
+      + '<th class="col-status">状态</th><th class="col-next">下一步计划</th><th class="col-deadline">截止日</th><th class="col-actions">操作</th>'
+      + '</tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
+
+  if(!html) html = '<div class="empty-state"><div class="icon">📋</div><p>没有找到匹配的任务</p><p style="font-size:0.75rem;color:var(--text-muted)">试试换一个关键词，或点击"添加任务"创建一个新任务</p></div>';
+
+  document.getElementById('sections').innerHTML = html;
+  document.getElementById('totalTasks').textContent = total;
+  document.getElementById('doneCount').textContent = done;
+  document.getElementById('inProgressCount').textContent = inProgress;
+  document.getElementById('stalledCount').textContent = stalled;
+
+  // Person bar
+  var pc = {};
+  for(var i=0;i<DATA.length;i++){
+    var persons = DATA[i].person;
+    if(!persons) continue;
+    var parts = persons.split('、');
+    for(var j=0;j<parts.length;j++){
+      var nm = parts[j].trim();
+      if(!nm || nm === '集体') continue;
+      pc[nm] = (pc[nm]||0) + 1;
+    }
+  }
+  var order = ['孔佳','戴梓扬','温妮','李文军','蒲斯咏'];
+  var barHtml = order.filter(function(n){ return pc[n]; }).map(function(n){
+    return '<div class="person-card"><span>'+n+'</span><span class="count">'+pc[n]+'项</span></div>';
+  }).join('');
+  document.getElementById('personBar').innerHTML = '<span style="font-size:0.75rem;color:var(--text-secondary);font-weight:500;margin-right:4px">团队任务量</span>'+barHtml;
+}
+
+// ─── Modal ───
+function openModal(title){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalDeleteBtn').style.display = 'none';
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modalOverlay').classList.remove('open');
+  editingId = null;
+}
+
+function openAddModal(){
+  editingId = null;
+  document.getElementById('fCat').value = '重点项目';
+  document.getElementById('fNum').value = '';
+  document.getElementById('fProject').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fPerson').value = '';
+  document.getElementById('fDeadline').value = '';
+  document.getElementById('fStatus').value = 'progress';
+  document.getElementById('fStatusText').value = '';
+  document.getElementById('fNext').value = '';
+  document.getElementById('modalDeleteBtn').style.display = 'none';
+  openModal('添加新任务');
+}
+
+function openEditModal(id){
+  editingId = id;
+  var d = null;
+  for(var i=0;i<DATA.length;i++){ if(DATA[i].id === id){ d = DATA[i]; break; } }
+  if(!d) return;
+  document.getElementById('fCat').value = d.cat;
+  document.getElementById('fNum').value = d.num||'';
+  document.getElementById('fProject').value = d.project;
+  document.getElementById('fDesc').value = d.desc||'';
+  document.getElementById('fPerson').value = d.person||'';
+  document.getElementById('fDeadline').value = d.deadline||'';
+  document.getElementById('fStatus').value = d.statusClass;
+  document.getElementById('fStatusText').value = d.status||'';
+  document.getElementById('fNext').value = d.next||'';
+  document.getElementById('modalDeleteBtn').style.display = 'inline-block';
+  openModal('编辑任务');
+}
+
+function saveTask(){
+  var cat = document.getElementById('fCat').value;
+  var num = parseInt(document.getElementById('fNum').value) || '';
+  var project = document.getElementById('fProject').value.trim();
+  var desc = document.getElementById('fDesc').value.trim();
+  var person = document.getElementById('fPerson').value.trim();
+  var deadline = document.getElementById('fDeadline').value.trim();
+  var statusClass = document.getElementById('fStatus').value;
+  var status = document.getElementById('fStatusText').value.trim();
+  var next = document.getElementById('fNext').value.trim();
+
+  if(!project){ toast('请填写项目名称','error'); return; }
+
+  if(editingId){
+    for(var i=0;i<DATA.length;i++){
+      if(DATA[i].id === editingId){
+        DATA[i].cat = cat;
+        DATA[i].catClass = CAT_CLASSES[cat] || 'cat-key';
+        DATA[i].num = num;
+        DATA[i].project = project;
+        DATA[i].desc = desc;
+        DATA[i].person = person;
+        DATA[i].deadline = deadline;
+        DATA[i].statusClass = statusClass;
+        DATA[i].status = status;
+        DATA[i].next = next;
+        break;
+      }
+    }
+    toast('任务已更新','success');
+  } else {
+    DATA.push({
+      id: nextId(),
+      cat: cat,
+      catClass: CAT_CLASSES[cat] || 'cat-key',
+      num: num,
+      project: project,
+      desc: desc,
+      person: person,
+      deadline: deadline,
+      statusClass: statusClass,
+      status: status,
+      next: next
+    });
+    toast('任务已添加','success');
+  }
+  saveData();
+  closeModal();
+  render();
+}
+
+function deleteTask(){
+  if(!editingId) return;
+  if(!confirm('确定要删除这个任务吗？')) return;
+  DATA = DATA.filter(function(d){ return d.id !== editingId; });
+  saveData();
+  closeModal();
+  render();
+  toast('任务已删除','success');
+}
+
+function confirmDelete(id){
+  editingId = id;
+  deleteTask();
+}
+
+// ─── Collapse ───
+function toggleCollapse(){
+  var btn = document.getElementById('collapseBtn');
+  var collapsed = btn.textContent.indexOf('展开') >= 0;
+  document.querySelectorAll('.category-section .category-table').forEach(function(t){
+    t.style.display = collapsed ? '' : 'none';
+  });
+  btn.textContent = collapsed ? '▼ 折叠' : '▶ 展开';
+}
+
+// ─── Export / Import ───
+function exportData(){
+  var blob = new Blob([JSON.stringify(DATA, null, 2)], {type:'application/json'});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  var now = new Date();
+  var ds = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
+  a.href = url;
+  a.download = '品牌公关部任务数据_'+ds+'.json';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast('数据已导出','success');
+}
+
+function importData(ev){
+  var file = ev.target.files[0];
+  if(!file) return;
+  var reader = new FileReader();
+  reader.onload = function(e){
+    try{
+      var imported = JSON.parse(e.target.result);
+      if(!Array.isArray(imported)) throw new Error('格式错误');
+      if(!confirm('将用导入的数据替换当前所有任务（共'+imported.length+'项），确定吗？')) return;
+      DATA = imported;
+      saveData();
+      render();
+      toast('成功导入 '+imported.length+' 项任务','success');
+    }catch(err){
+      toast('导入失败：文件格式不正确','error');
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value = '';
+}
+
+// ─── Init ───
+if(!loadData()){
+  initDefaultData();
+  toast('已加载示例数据，你可以自由编辑和添加任务','success');
+}
+
+// ─── Events ───
+document.getElementById('searchInput').addEventListener('input', render);
+document.querySelectorAll('#filterGroup .pill').forEach(function(el){
+  el.addEventListener('click', function(){
+    document.querySelectorAll('#filterGroup .pill').forEach(function(p){ p.classList.remove('active'); });
+    el.classList.add('active');
+    render();
+  });
+});
+
+render();
+</script>
+</body>
+</html>
